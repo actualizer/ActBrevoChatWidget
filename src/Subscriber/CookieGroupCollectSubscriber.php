@@ -20,15 +20,14 @@ class CookieGroupCollectSubscriber implements EventSubscriberInterface
 
     public function __construct(
         SystemConfigService $systemConfigService
-    )
-    {
+    ) {
         $this->systemConfigService = $systemConfigService;
     }
 
     public static function getSubscribedEvents(): array
     {
         return [
-            CookieGroupCollectEvent::class => 'onCookieGroupCollect'
+            CookieGroupCollectEvent::class => 'onCookieGroupCollect',
         ];
     }
 

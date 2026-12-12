@@ -12,7 +12,8 @@ Component.register('act-brevo-chat-widget-info', {
         howToItems() {
             return Array.from(
                 { length: HOW_TO_ITEM_COUNT },
-                (_, index) => `act-brevo-chat-widget.settings.info.howTo.item${index + 1}`,
+                (_, index) =>
+                    `act-brevo-chat-widget.settings.info.howTo.item${index + 1}`
             );
         },
     },

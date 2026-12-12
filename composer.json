@@ -2,7 +2,7 @@
     "name": "actualizer/brevo-chat-widget",
     "description": "Actualize: Brevo Chat Widget - DSGVO-konforme Integration des Brevo Chat Widgets",
     "type": "shopware-platform-plugin",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "license": "MIT",
     "authors": [
         {

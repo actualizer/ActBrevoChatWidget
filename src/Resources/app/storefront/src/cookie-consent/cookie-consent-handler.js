@@ -1,4 +1,6 @@
-import { COOKIE_CONFIGURATION_UPDATE } from 'src/plugin/cookie/cookie-configuration.plugin';
+// Name of the event Shopware's cookie configuration fires after consent changes. Importing the
+// constant would bundle the whole cookie configuration plugin into this script.
+const COOKIE_CONFIGURATION_UPDATE = 'CookieConfiguration_Update';
 
 const Plugin = window.PluginBaseClass;
 
@@ -19,7 +21,10 @@ export default class ActBrevoCookieHandlerPlugin extends Plugin {
     init() {
         this._lastAccepted = COOKIE_PATTERN.test(document.cookie);
         this._onUpdate = this._onUpdate.bind(this);
-        document.$emitter.subscribe(COOKIE_CONFIGURATION_UPDATE, this._onUpdate);
+        document.$emitter.subscribe(
+            COOKIE_CONFIGURATION_UPDATE,
+            this._onUpdate
+        );
     }
 
     _onUpdate() {
@@ -31,11 +36,15 @@ export default class ActBrevoCookieHandlerPlugin extends Plugin {
         this._lastAccepted = accepted;
 
         if (!accepted) {
-            const widget = document.querySelector('#brevo-conversations-widget');
+            const widget = document.querySelector(
+                '#brevo-conversations-widget'
+            );
             if (widget) {
                 widget.style.display = 'none';
             }
-            const iframe = document.querySelector('iframe[src*="conversations-widget.brevo.com"]');
+            const iframe = document.querySelector(
+                'iframe[src*="conversations-widget.brevo.com"]'
+            );
             if (iframe) {
                 iframe.remove();
             }
